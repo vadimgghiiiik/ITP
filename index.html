@@ -23,7 +23,6 @@
             position: relative;
         }
 
-        /* Фоновые неоновые пятна */
         .glow {
             position: absolute;
             width: 500px;
@@ -53,7 +52,6 @@
             100% { transform: translate(40px, 30px) scale(1.1); }
         }
 
-        /* Карточка */
         .card {
             position: relative;
             z-index: 1;
@@ -111,12 +109,21 @@
             margin-bottom: 32px;
         }
 
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
         .btn {
-            display: inline-block;
-            text-decoration: none;
+            width: 100%;
+            max-width: 280px;
+            border: none;
+            cursor: pointer;
             color: #ffffff;
             background: linear-gradient(135deg, #7c3aed, #2563eb);
-            padding: 14px 32px;
+            padding: 14px 28px;
             border-radius: 14px;
             font-weight: 600;
             font-size: 16px;
@@ -132,6 +139,54 @@
         .btn:active {
             transform: translateY(0);
         }
+
+        /* Кнопка Telegram */
+        .btn-tg {
+            width: 100%;
+            max-width: 280px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 13px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-tg:hover {
+            background: rgba(56, 189, 248, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .btn-tg svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .notice {
+            margin-top: 20px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #f87171;
+            background: rgba(248, 113, 113, 0.1);
+            border: 1px solid rgba(248, 113, 113, 0.25);
+            padding: 10px 18px;
+            border-radius: 12px;
+            display: none;
+            animation: popIn 0.3s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body>
@@ -143,10 +198,31 @@
         <div class="old-status">ИТП больше нету...</div>
         <h1>Начинается новая глава</h1>
         <div class="brand">Visual</div>
-        <p>Мы переродились. Новый дизайн, новые возможности и свежий взгляд на общение.</p>
-        <a href="#" class="btn">Перейти в Visual</a>
+        <p>Мы переродились. Новый дизайн, новые возможности и свежий взгляд на общение.<br>P.S. гений вайбкода поломал ИТП :D</p>
+        
+        <div class="buttons">
+            <button class="btn" id="enterBtn">Перейти в Visual</button>
+            
+            <!-- Замени ссылку ниже на свой канал -->
+            <a href="https://t.me/visual_socmedia" target="_blank" class="btn-tg">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Наш Telegram
+            </a>
+        </div>
+
+        <div class="notice" id="noticeText">Она еще не готова</div>
     </div>
+
+    <script>
+        const btn = document.getElementById('enterBtn');
+        const notice = document.getElementById('noticeText');
+
+        btn.addEventListener('click', () => {
+            notice.style.display = 'block';
+        });
+    </script>
 
 </body>
 </html>
-
